@@ -2,6 +2,8 @@
 
 Aeros is built for operators: people running factories, buying teams, warehouses and stores. They read a screen the way they read an instrument. The 3.0 look, "Crisp precision", follows from that: flat surfaces separated by hairlines, tight corners, compact controls, and no colour that does not mean something.
 
+3.1 adds accent hues for products where a person works across several areas at once (a personal workspace, a calendar with several sources). The rule above still holds: a hue has to mean something.
+
 Each principle below is a rule and the reason for it. Values are in [tokens.md](./tokens.md).
 
 ## 1. Surfaces and elevation
@@ -39,15 +41,19 @@ Nesting rule: an inner corner is the outer corner minus the padding between them
 
 ## 3. Colour
 
-**Rule.** The system is monochrome: black, white and the ink ramp. There is no accent hue and no blue.
+**Rule.** The chrome is monochrome: black, white and the ink ramp. The brand is ink, and there is no blue. Hue is kept for two jobs, and each has its own set of colours: a status colour says what state a thing is in, and an accent hue says what a thing is or belongs to.
 
 - Use aliases (`bg-surface`, `fg-muted`, `border-default`), not ramp stops. Aliases change with the theme; a ramp stop does not.
 - State is an overlay, not a new colour. Hover, pressed and selected composite `state-hover`, `state-pressed` and `state-selected` over whatever is underneath.
 - Status colours (success, warning, danger, info) mark state and nothing else. `info` is neutral grey. The one place a status colour fills a control is the solid danger button.
-- When something needs emphasis, use weight, size or contrast.
+- Accent hues (`rose`, `orange`, `gold`, `moss`, `teal`, `iris`, `violet`, `magenta`) name a category: an area of the product, a project, a source. An app gives a category one hue and keeps it everywhere that category appears, so the colour can be learned. Each hue has five roles: `solid` for an icon, dot, bar or ring; `subtle` for a large wash; `bg` and `border` for a chip; `text` for a label.
+- An accent is never a state and never the brand. Overdue is `danger`, not `rose`. Primary buttons, links, selection and focus stay ink.
+- Colour is not the only carrier. A hue sits next to the name or icon it stands for.
+- A hue is used in small, saturated marks and in faint washes. Text on a `solid` fill is not supported; a glyph is.
+- When something needs emphasis, use weight, size or contrast — not a hue.
 - Dark mode is near-black: `ink-950` canvas, `ink-900` surface, `ink-850` elevated. Each tier up is lighter.
 
-**Why.** If colour only ever means state, an operator can trust it at a glance. Aliases keep dark mode correct without per-component work.
+**Why.** If a colour always means the same thing, a person can trust it at a glance: red is always a problem, and teal is always the same project. Keeping the chrome and the brand in ink is what lets those few hues be read. Aliases keep dark mode correct without per-component work.
 
 ## 4. Type
 

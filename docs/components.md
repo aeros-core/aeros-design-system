@@ -89,6 +89,9 @@ React names are exports of `@aeros-core/react`. Flutter names are exports of `pa
 | Badge | `Badge`, `badgeVariants` | `AerosBadge`, `AerosBadgeTone` | A pill with a tinted fill and a tone border; optional dot. Web 20px high; Flutter 18 at pointer and 20 at touch. |
 | Count badge | `CountBadge` | `AerosCountBadge` | Unread / pending count. |
 | Tag | `Tag`, `tagVariants` | `AerosTag`, `AerosTagTone` | Like a badge with 4px corners. Flutter tags can be removable. |
+| Icon tile | — | `AerosIconTile`, `AerosIconTileVariant`, `AerosIconTileSize` | Flutter only, for now. An icon on a rounded square, neutral or in an accent hue; `tinted` (default) or `solid`. |
+| Dot | — | `AerosDot` | Flutter only, for now. An 8px circle in an accent hue, beside the name it stands for. |
+| Accent on existing widgets | CSS variables and `accent-<hue>-<role>` utilities only | `accent:` on `AerosBadge`, `AerosTag`, `AerosProgress`, `AerosCard`, `AerosEmptyState` | The React components do not take an accent yet; the tokens are there for both platforms. |
 | Filter chip | `FilterChip` | `AerosFilterChip`, `AerosFilterChipTone` | One filter in a chip row: count, caret, clear. |
 | Avatar | `Avatar`, `AvatarStack`, `avatarVariants` | `AerosAvatar`, `AerosAvatarSize`, `AerosAvatarTone` | Sizes 20 / 24 / 32 / 40 / 56. `AvatarStack` is web only. |
 | Card | `Card`, `CardHeader`, `CardTitle`, `CardSubtitle`, `CardBody`, `CardFooter` | `AerosCard`, `AerosCardVariant` | Flat: fill and hairline, no shadow. Composed parts on the web; `title` / `child` / `footer` arguments in Flutter. `AerosCardVariant.raised` is deprecated and renders flat. |

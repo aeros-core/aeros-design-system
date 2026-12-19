@@ -1,5 +1,5 @@
 import { parseHex } from "../resolve.mjs";
-import { GENERATED, camel, cap, layout, parseShadow, ramps, semantic, sizes, type Tokens } from "./shared";
+import { ACCENT_ROLES, GENERATED, accentHues, accents, camel, cap, layout, parseShadow, ramps, semantic, sizes, type Tokens } from "./shared";
 
 const FLUTTER_PACKAGE = "aeros_design_system";
 
@@ -48,6 +48,13 @@ export function buildDartTokens(tokens: Tokens): string {
   L.push("  // ─── Semantic (light / dark) ───");
   for (const [k, v] of Object.entries(semantic(tokens, "semantic"))) L.push(`  static const Color ${camel(k)} = ${dartColor(v)};`);
   for (const [k, v] of Object.entries(semantic(tokens, "semanticDark"))) L.push(`  static const Color ${camel(k)}Dark = ${dartColor(v)};`);
+  L.push("");
+  L.push("  // ─── Accent hues (light / dark) ───");
+  for (const theme of ["light", "dark"] as const) {
+    for (const [hue, roles] of accents(tokens, theme)) {
+      for (const role of ACCENT_ROLES) L.push(`  static const Color accent${cap(theme)}${cap(hue)}${cap(role)} = ${dartColor(roles[role])};`);
+    }
+  }
   L.push("");
   L.push("  // ─── Breakpoints (logical px) ───");
   for (const [k, v] of Object.entries(tokens.breakpoint)) L.push(`  static const double breakpoint${sizeKey(k)} = ${Number(v).toFixed(1)};`);
@@ -167,6 +174,70 @@ export function buildDartTheme(tokens: Tokens): string {
       (k) => `AerosTokens.aliasDark${cap(camel(k))}`
     )
   );
+  L.push("");
+
+  // Accent hues — an enum, a five-role set per hue, and the themed collection.
+  const hues = accentHues(tokens);
+  L.push("/// The accent hues (`accent` in tokens.json). A hue says what a thing is or");
+  L.push("/// belongs to — an area, a category, a source. It never marks state (that is");
+  L.push("/// `AerosSemanticColors`) and it is never the brand (that is ink).");
+  L.push(`enum AerosAccent { ${hues.join(", ")} }`);
+  L.push("");
+  L.push("/// One accent hue in one theme.");
+  L.push("@immutable");
+  L.push("class AerosAccentSet {");
+  L.push(`  const AerosAccentSet({${ACCENT_ROLES.map((r) => `required this.${r}`).join(", ")}});`);
+  L.push("");
+  L.push("  /// The saturated colour: icons, dots, bars, rings and small fills. Passes");
+  L.push("  /// 3:1 on every surface and under an `fgInverse` glyph; not for body text.");
+  L.push("  final Color solid;");
+  L.push("");
+  L.push("  /// A faint wash for a large area (a card, a header). Every text tier stays AA on it.");
+  L.push("  final Color subtle;");
+  L.push("");
+  L.push("  /// A chip-sized tint, used with [border] and [text].");
+  L.push("  final Color bg;");
+  L.push("");
+  L.push("  /// The hairline around a [bg] tint.");
+  L.push("  final Color border;");
+  L.push("");
+  L.push("  /// A label in the hue: AA on [bg], on [subtle] and on the neutral surfaces.");
+  L.push("  final Color text;");
+  L.push("");
+  L.push("  static AerosAccentSet lerp(AerosAccentSet a, AerosAccentSet b, double t) => AerosAccentSet(");
+  for (const r of ACCENT_ROLES) L.push(`        ${r}: Color.lerp(a.${r}, b.${r}, t)!,`);
+  L.push("      );");
+  L.push("}");
+  L.push("");
+  L.push("/// Every accent hue for one theme. Resolve via `context.aerosAccents`, then");
+  L.push("/// `.of(AerosAccent.rose)` or the hue's own field.");
+  L.push("@immutable");
+  L.push("class AerosAccentColors {");
+  L.push(`  const AerosAccentColors({${hues.map((h) => `required this.${h}`).join(", ")}});`);
+  L.push("");
+  for (const h of hues) L.push(`  final AerosAccentSet ${h};`);
+  for (const theme of ["light", "dark"] as const) {
+    L.push("");
+    L.push(`  static const AerosAccentColors ${theme} = AerosAccentColors(`);
+    for (const h of hues) {
+      L.push(`    ${h}: AerosAccentSet(`);
+      for (const r of ACCENT_ROLES) L.push(`      ${r}: AerosTokens.accent${cap(theme)}${cap(h)}${cap(r)},`);
+      L.push("    ),");
+    }
+    L.push("  );");
+  }
+  L.push("");
+  L.push("  static AerosAccentColors resolve(bool isDark) => isDark ? dark : light;");
+  L.push("");
+  L.push("  /// The set for [accent].");
+  L.push("  AerosAccentSet of(AerosAccent accent) => switch (accent) {");
+  for (const h of hues) L.push(`        AerosAccent.${h} => ${h},`);
+  L.push("      };");
+  L.push("");
+  L.push("  static AerosAccentColors lerp(AerosAccentColors a, AerosAccentColors b, double t) => AerosAccentColors(");
+  for (const h of hues) L.push(`        ${h}: AerosAccentSet.lerp(a.${h}, b.${h}, t),`);
+  L.push("      );");
+  L.push("}");
   L.push("");
 
   L.push("/// The type scale (`text` in tokens.json) as const styles.");

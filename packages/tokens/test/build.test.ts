@@ -126,7 +126,7 @@ describe("emitters (real tokens.json)", () => {
     // no hue other than the neutral ramp and black/white is defined statically
     const staticColours = [...theme.matchAll(/--color-([a-z]+)[-:]/g)].map((m) => m[1]);
     expect(new Set(staticColours)).toEqual(
-      new Set(["white", "black", "ink", "success", "warning", "danger", "info", "bg", "fg", "border", "brand", "focus", "state", "scrim"])
+      new Set(["white", "black", "ink", "success", "warning", "danger", "info", "accent", "bg", "fg", "border", "brand", "focus", "state", "scrim"])
     );
   });
 

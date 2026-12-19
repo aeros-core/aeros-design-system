@@ -32,7 +32,7 @@ class _BadgesPageState extends State<BadgesPage> {
   Widget build(BuildContext context) {
     return GalleryPage(
       title: 'Badges & avatars',
-      summary: 'Small, quiet labels. Colour here always means state.',
+      summary: 'Small, quiet labels. A status tone means state; an accent hue means what a thing belongs to.',
       children: [
         const Section(
           'Badge',
@@ -47,6 +47,53 @@ class _BadgesPageState extends State<BadgesPage> {
               AerosBadge(label: 'Draft'),
               AerosBadge(label: 'New', tone: AerosBadgeTone.inverse),
               AerosBadge(label: 'No dot', showDot: false),
+            ],
+          ),
+        ),
+        Section(
+          'Accent hues',
+          note: 'AerosAccent — what a thing is or belongs to: an area, a category, a source. '
+              'Never a state (that is a status tone) and never the brand (that is ink).',
+          child: Stacked(
+            children: [
+              Examples(
+                spacing: AerosSpacing.s2,
+                children: [
+                  for (final accent in AerosAccent.values) AerosIconTile(icon: Icons.circle_outlined, accent: accent),
+                  const AerosIconTile(icon: Icons.circle_outlined),
+                ],
+              ),
+              Examples(
+                spacing: AerosSpacing.s2,
+                children: [
+                  for (final accent in AerosAccent.values)
+                    AerosIconTile(
+                      icon: Icons.circle_outlined,
+                      accent: accent,
+                      variant: AerosIconTileVariant.solid,
+                      size: AerosIconTileSize.lg,
+                    ),
+                ],
+              ),
+              Examples(
+                spacing: AerosSpacing.s2,
+                children: [
+                  for (final accent in AerosAccent.values) AerosBadge(label: accent.name, accent: accent),
+                ],
+              ),
+              Examples(
+                spacing: AerosSpacing.s2,
+                children: [
+                  for (final accent in AerosAccent.values) AerosTag(label: accent.name, accent: accent),
+                ],
+              ),
+              Examples(
+                spacing: AerosSpacing.s3,
+                children: [
+                  for (final accent in AerosAccent.values) AerosDot(accent: accent),
+                  const AerosDot(),
+                ],
+              ),
             ],
           ),
         ),

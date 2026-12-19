@@ -47,6 +47,11 @@ for (const theme of ["light", "dark"]) {
     expectIn("aeros_tokens.g.dart", gen, dartHex(v), `alias.${theme}.${k}`);
   }
 }
+for (const theme of ["light", "dark"]) {
+  for (const [hue, roles] of Object.entries(tokens.accent[theme])) {
+    for (const [role, v] of Object.entries(roles)) expectIn("aeros_tokens.g.dart", gen, dartHex(v), `accent.${theme}.${hue}.${role}`);
+  }
+}
 for (const [k, v] of Object.entries(tokens.space)) {
   expectIn("aeros_tokens.g.dart", gen, `= ${Number(v).toFixed(1)};`, `space.${k}`);
 }
@@ -75,6 +80,9 @@ for (const k of Object.keys(tokens.alias.light)) {
 }
 for (const k of Object.keys(tokens.color.semantic)) {
   expectIn(THEME, theme, `required this.${camel(k)},`, `AerosSemanticColors.${camel(k)}`);
+}
+for (const hue of Object.keys(tokens.accent.light)) {
+  expectIn(THEME, theme, `AerosAccent.${hue} => ${hue},`, `AerosAccentColors.${hue}`);
 }
 for (const [role, s] of Object.entries(tokens.text)) {
   const start = theme.indexOf(`static const TextStyle ${camel(role)} = TextStyle(`);

@@ -41,6 +41,7 @@ class AerosCard extends StatelessWidget {
     this.padding,
     this.onTap,
     this.color,
+    this.accent,
     this.variant = AerosCardVariant.flat,
     this.semanticLabel,
   });
@@ -61,6 +62,11 @@ class AerosCard extends StatelessWidget {
   /// Surface colour override (defaults to `bgSurface`).
   final Color? color;
 
+  /// Washes the card in an accent hue: its `subtle` fill and its `border`
+  /// hairline. For the one card on a screen that belongs to a hued area —
+  /// a wash on every card says nothing. Ignored when [color] is set.
+  final AerosAccent? accent;
+
   /// No longer changes the look — see [AerosCardVariant].
   final AerosCardVariant variant;
 
@@ -73,12 +79,13 @@ class AerosCard extends StatelessWidget {
 
   Widget _surface(BuildContext context, {bool hovered = false, bool pressed = false}) {
     final a = context.aerosColors;
+    final hue = (accent == null || color != null) ? null : context.aerosAccents.of(accent!);
     final rule = BorderSide(color: a.borderDefault, width: AerosMetricTokens.borderHairline);
     final active = hovered || pressed;
     return AerosSurface(
       radius: _radius,
-      color: AerosStateLayer.resolve(a, color ?? a.bgSurface, hovered: hovered, pressed: pressed),
-      borderColor: active ? a.borderStrong : a.borderDefault,
+      color: AerosStateLayer.resolve(a, color ?? hue?.subtle ?? a.bgSurface, hovered: hovered, pressed: pressed),
+      borderColor: active ? a.borderStrong : (hue?.border ?? a.borderDefault),
       clipBehavior: Clip.antiAlias,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
