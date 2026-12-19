@@ -1,4 +1,4 @@
-import { camel, cap, layout, px, ramps, semantic, sizes, type Tokens } from "./shared";
+import { ACCENT_ROLES, accents, camel, cap, layout, px, ramps, semantic, sizes, type Tokens } from "./shared";
 
 /**
  * docs/tokens.md — the token reference, rendered from tokens.json so the
@@ -106,7 +106,7 @@ export function buildTokenDocs(tokens: Tokens, raw: Tokens): string {
   );
 
   h3("Status colours");
-  p("The only hues in the system. They mark state — success, warning, danger, info — and nothing else. `info` is neutral: it points into the ink ramp.");
+  p("The hues that mark state — success, warning, danger, info — and nothing else. `info` is neutral: it points into the ink ramp.");
   p(
     ...naming(
       code("--aeros-color-semantic-<name>"),
@@ -127,6 +127,26 @@ export function buildTokenDocs(tokens: Tokens, raw: Tokens): string {
         code(dark[k]),
         code(camel(k))
       ])
+    )
+  );
+
+  h3("Accent hues");
+  p("Categorical colour. A hue says what a thing is or belongs to — an area of the product, a category, a source — so the same thing is the same colour wherever it appears. It never marks state (status colours do) and it is never the brand (ink is). There is no blue.");
+  p(
+    ...naming(
+      code("--aeros-accent-<hue>-<role>"),
+      `${code("bg-accent-<hue>-<role>")}, ${code("text-accent-<hue>-<role>")}, ${code("border-accent-<hue>-<role>")} (any colour utility)`,
+      `${code("context.aerosAccents.of(AerosAccent.<hue>).<role>")} (${code("AerosAccentColors")}, ${code("AerosAccentSet")})`
+    )
+  );
+  p("Roles: `solid` for icons, dots, bars, rings and small fills (3:1 on every surface, and under an inverse glyph); `subtle` for a large wash; `bg` and `border` for a chip; `text` for a label (AA on `bg`, on `subtle` and on the neutral surfaces).");
+  const accentDark = Object.fromEntries(accents(tokens, "dark"));
+  p(
+    ...table(
+      ["Hue", "Role", "Light value", "Dark value", "CSS variable"],
+      accents(tokens, "light").flatMap(([hue, roles]) =>
+        ACCENT_ROLES.map((role) => [code(hue), code(role), code(roles[role]), code(accentDark[hue][role]), code(`--aeros-accent-${hue}-${role}`)])
+      )
     )
   );
 

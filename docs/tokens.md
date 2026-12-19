@@ -76,7 +76,7 @@ Theme-aware colours. They change with `data-theme` on the web and with the `Them
 
 ### Status colours
 
-The only hues in the system. They mark state — success, warning, danger, info — and nothing else. `info` is neutral: it points into the ink ramp.
+The hues that mark state — success, warning, danger, info — and nothing else. `info` is neutral: it points into the ink ramp.
 
 | Platform | Name |
 |---|---|
@@ -103,6 +103,60 @@ The only hues in the system. They mark state — success, warning, danger, info 
 | `info-text` | `{color.ink.800}` | `#27272B` | `{color.ink.300}` | `#D2D2D7` | `infoText` |
 | `info-border` | `{color.ink.200}` | `#E6E6E9` | `{color.ink.700}` | `#3B3B42` | `infoBorder` |
 | `danger-hover` | — | `#B91C1C` | — | `#FCA5A5` | `dangerHover` |
+
+### Accent hues
+
+Categorical colour. A hue says what a thing is or belongs to — an area of the product, a category, a source — so the same thing is the same colour wherever it appears. It never marks state (status colours do) and it is never the brand (ink is). There is no blue.
+
+| Platform | Name |
+|---|---|
+| CSS variable | `--aeros-accent-<hue>-<role>` |
+| Tailwind class | `bg-accent-<hue>-<role>`, `text-accent-<hue>-<role>`, `border-accent-<hue>-<role>` (any colour utility) |
+| Dart | `context.aerosAccents.of(AerosAccent.<hue>).<role>` (`AerosAccentColors`, `AerosAccentSet`) |
+
+Roles: `solid` for icons, dots, bars, rings and small fills (3:1 on every surface, and under an inverse glyph); `subtle` for a large wash; `bg` and `border` for a chip; `text` for a label (AA on `bg`, on `subtle` and on the neutral surfaces).
+| Hue | Role | Light value | Dark value | CSS variable |
+|---|---|---|---|---|
+| `rose` | `solid` | `#DB2777` | `#F472B6` | `--aeros-accent-rose-solid` |
+| `rose` | `subtle` | `#FDF2F8` | `#1F0E17` | `--aeros-accent-rose-subtle` |
+| `rose` | `bg` | `#FCE7F3` | `#3A1228` | `--aeros-accent-rose-bg` |
+| `rose` | `border` | `#FBCFE8` | `#7A2A55` | `--aeros-accent-rose-border` |
+| `rose` | `text` | `#BE185D` | `#F9A8D4` | `--aeros-accent-rose-text` |
+| `orange` | `solid` | `#E8590C` | `#FB923C` | `--aeros-accent-orange-solid` |
+| `orange` | `subtle` | `#FFF7ED` | `#1E130B` | `--aeros-accent-orange-subtle` |
+| `orange` | `bg` | `#FFEDD5` | `#3A1D0B` | `--aeros-accent-orange-bg` |
+| `orange` | `border` | `#FED7AA` | `#7A3F17` | `--aeros-accent-orange-border` |
+| `orange` | `text` | `#B93C0A` | `#FDBA74` | `--aeros-accent-orange-text` |
+| `gold` | `solid` | `#AD7F07` | `#EAB308` | `--aeros-accent-gold-solid` |
+| `gold` | `subtle` | `#FEFAE6` | `#1C180B` | `--aeros-accent-gold-subtle` |
+| `gold` | `bg` | `#FEF3C0` | `#33290A` | `--aeros-accent-gold-bg` |
+| `gold` | `border` | `#F7DC83` | `#6B5612` | `--aeros-accent-gold-border` |
+| `gold` | `text` | `#8A5A06` | `#FDE047` | `--aeros-accent-gold-text` |
+| `moss` | `solid` | `#5B9310` | `#A3E635` | `--aeros-accent-moss-solid` |
+| `moss` | `subtle` | `#F7FEE7` | `#151B0C` | `--aeros-accent-moss-subtle` |
+| `moss` | `bg` | `#ECFCCB` | `#22300D` | `--aeros-accent-moss-bg` |
+| `moss` | `border` | `#D0EE9A` | `#48661A` | `--aeros-accent-moss-border` |
+| `moss` | `text` | `#3F6212` | `#BEF264` | `--aeros-accent-moss-text` |
+| `teal` | `solid` | `#0D9488` | `#2DD4BF` | `--aeros-accent-teal-solid` |
+| `teal` | `subtle` | `#F0FDFA` | `#0C1B1A` | `--aeros-accent-teal-subtle` |
+| `teal` | `bg` | `#CCFBF1` | `#0E2F2B` | `--aeros-accent-teal-bg` |
+| `teal` | `border` | `#99F6E4` | `#1C5F57` | `--aeros-accent-teal-border` |
+| `teal` | `text` | `#0F766E` | `#5EEAD4` | `--aeros-accent-teal-text` |
+| `iris` | `solid` | `#5B5BD6` | `#8B8DF5` | `--aeros-accent-iris-solid` |
+| `iris` | `subtle` | `#F2F2FE` | `#141528` | `--aeros-accent-iris-subtle` |
+| `iris` | `bg` | `#E4E4FD` | `#20224A` | `--aeros-accent-iris-bg` |
+| `iris` | `border` | `#CACAF8` | `#3F4293` | `--aeros-accent-iris-border` |
+| `iris` | `text` | `#4541B8` | `#B1B3FA` | `--aeros-accent-iris-text` |
+| `violet` | `solid` | `#7C3AED` | `#A78BFA` | `--aeros-accent-violet-solid` |
+| `violet` | `subtle` | `#F5F3FF` | `#18132A` | `--aeros-accent-violet-subtle` |
+| `violet` | `bg` | `#EDE9FE` | `#2A1D4D` | `--aeros-accent-violet-bg` |
+| `violet` | `border` | `#DDD6FE` | `#523C96` | `--aeros-accent-violet-border` |
+| `violet` | `text` | `#6D28D9` | `#C4B5FD` | `--aeros-accent-violet-text` |
+| `magenta` | `solid` | `#C026D3` | `#E879F9` | `--aeros-accent-magenta-solid` |
+| `magenta` | `subtle` | `#FDF4FF` | `#1E0F22` | `--aeros-accent-magenta-subtle` |
+| `magenta` | `bg` | `#FAE8FF` | `#3B1442` | `--aeros-accent-magenta-bg` |
+| `magenta` | `border` | `#F5D0FE` | `#762A83` | `--aeros-accent-magenta-border` |
+| `magenta` | `text` | `#A21CAF` | `#F0ABFC` | `--aeros-accent-magenta-text` |
 
 ## Type
 

@@ -15,6 +15,7 @@ class AerosProgress extends StatelessWidget {
     this.value,
     this.label,
     this.color,
+    this.accent,
   });
 
   /// 0..1, or `null` for an indeterminate bar.
@@ -24,13 +25,17 @@ class AerosProgress extends StatelessWidget {
   /// Fill colour. Defaults to the theme brand colour so it inverts in dark mode.
   final Color? color;
 
+  /// Fills the bar in an accent hue's `solid` — progress on something that has
+  /// a hue (a goal, a project). Ignored when [color] is set.
+  final AerosAccent? accent;
+
   /// Track height: the 4px spacing step.
   static const double trackHeight = AerosSpacing.s1;
 
   @override
   Widget build(BuildContext context) {
     final a = context.aerosColors;
-    final fill = color ?? a.brandPrimary;
+    final fill = color ?? (accent == null ? a.brandPrimary : context.aerosAccents.of(accent!).solid);
     final clamped = value?.clamp(0.0, 1.0).toDouble();
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,

@@ -3,7 +3,8 @@ import 'aeros_tokens.g.dart';
 
 // The theme-aware colour sets are generated whole from tokens.json, so a new
 // alias or status colour appears here without a hand edit.
-export 'aeros_theme_tokens.g.dart' show AerosAliasColors, AerosSemanticColors;
+export 'aeros_theme_tokens.g.dart'
+    show AerosAccent, AerosAccentColors, AerosAccentSet, AerosAliasColors, AerosSemanticColors;
 
 /// Aeros color ramps and semantic colors.
 /// Every value aliases the generated [AerosTokens] constants (emitted from

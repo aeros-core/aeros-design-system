@@ -252,6 +252,200 @@ class AerosAliasColors {
       );
 }
 
+/// The accent hues (`accent` in tokens.json). A hue says what a thing is or
+/// belongs to — an area, a category, a source. It never marks state (that is
+/// `AerosSemanticColors`) and it is never the brand (that is ink).
+enum AerosAccent { rose, orange, gold, moss, teal, iris, violet, magenta }
+
+/// One accent hue in one theme.
+@immutable
+class AerosAccentSet {
+  const AerosAccentSet({required this.solid, required this.subtle, required this.bg, required this.border, required this.text});
+
+  /// The saturated colour: icons, dots, bars, rings and small fills. Passes
+  /// 3:1 on every surface and under an `fgInverse` glyph; not for body text.
+  final Color solid;
+
+  /// A faint wash for a large area (a card, a header). Every text tier stays AA on it.
+  final Color subtle;
+
+  /// A chip-sized tint, used with [border] and [text].
+  final Color bg;
+
+  /// The hairline around a [bg] tint.
+  final Color border;
+
+  /// A label in the hue: AA on [bg], on [subtle] and on the neutral surfaces.
+  final Color text;
+
+  static AerosAccentSet lerp(AerosAccentSet a, AerosAccentSet b, double t) => AerosAccentSet(
+        solid: Color.lerp(a.solid, b.solid, t)!,
+        subtle: Color.lerp(a.subtle, b.subtle, t)!,
+        bg: Color.lerp(a.bg, b.bg, t)!,
+        border: Color.lerp(a.border, b.border, t)!,
+        text: Color.lerp(a.text, b.text, t)!,
+      );
+}
+
+/// Every accent hue for one theme. Resolve via `context.aerosAccents`, then
+/// `.of(AerosAccent.rose)` or the hue's own field.
+@immutable
+class AerosAccentColors {
+  const AerosAccentColors({required this.rose, required this.orange, required this.gold, required this.moss, required this.teal, required this.iris, required this.violet, required this.magenta});
+
+  final AerosAccentSet rose;
+  final AerosAccentSet orange;
+  final AerosAccentSet gold;
+  final AerosAccentSet moss;
+  final AerosAccentSet teal;
+  final AerosAccentSet iris;
+  final AerosAccentSet violet;
+  final AerosAccentSet magenta;
+
+  static const AerosAccentColors light = AerosAccentColors(
+    rose: AerosAccentSet(
+      solid: AerosTokens.accentLightRoseSolid,
+      subtle: AerosTokens.accentLightRoseSubtle,
+      bg: AerosTokens.accentLightRoseBg,
+      border: AerosTokens.accentLightRoseBorder,
+      text: AerosTokens.accentLightRoseText,
+    ),
+    orange: AerosAccentSet(
+      solid: AerosTokens.accentLightOrangeSolid,
+      subtle: AerosTokens.accentLightOrangeSubtle,
+      bg: AerosTokens.accentLightOrangeBg,
+      border: AerosTokens.accentLightOrangeBorder,
+      text: AerosTokens.accentLightOrangeText,
+    ),
+    gold: AerosAccentSet(
+      solid: AerosTokens.accentLightGoldSolid,
+      subtle: AerosTokens.accentLightGoldSubtle,
+      bg: AerosTokens.accentLightGoldBg,
+      border: AerosTokens.accentLightGoldBorder,
+      text: AerosTokens.accentLightGoldText,
+    ),
+    moss: AerosAccentSet(
+      solid: AerosTokens.accentLightMossSolid,
+      subtle: AerosTokens.accentLightMossSubtle,
+      bg: AerosTokens.accentLightMossBg,
+      border: AerosTokens.accentLightMossBorder,
+      text: AerosTokens.accentLightMossText,
+    ),
+    teal: AerosAccentSet(
+      solid: AerosTokens.accentLightTealSolid,
+      subtle: AerosTokens.accentLightTealSubtle,
+      bg: AerosTokens.accentLightTealBg,
+      border: AerosTokens.accentLightTealBorder,
+      text: AerosTokens.accentLightTealText,
+    ),
+    iris: AerosAccentSet(
+      solid: AerosTokens.accentLightIrisSolid,
+      subtle: AerosTokens.accentLightIrisSubtle,
+      bg: AerosTokens.accentLightIrisBg,
+      border: AerosTokens.accentLightIrisBorder,
+      text: AerosTokens.accentLightIrisText,
+    ),
+    violet: AerosAccentSet(
+      solid: AerosTokens.accentLightVioletSolid,
+      subtle: AerosTokens.accentLightVioletSubtle,
+      bg: AerosTokens.accentLightVioletBg,
+      border: AerosTokens.accentLightVioletBorder,
+      text: AerosTokens.accentLightVioletText,
+    ),
+    magenta: AerosAccentSet(
+      solid: AerosTokens.accentLightMagentaSolid,
+      subtle: AerosTokens.accentLightMagentaSubtle,
+      bg: AerosTokens.accentLightMagentaBg,
+      border: AerosTokens.accentLightMagentaBorder,
+      text: AerosTokens.accentLightMagentaText,
+    ),
+  );
+
+  static const AerosAccentColors dark = AerosAccentColors(
+    rose: AerosAccentSet(
+      solid: AerosTokens.accentDarkRoseSolid,
+      subtle: AerosTokens.accentDarkRoseSubtle,
+      bg: AerosTokens.accentDarkRoseBg,
+      border: AerosTokens.accentDarkRoseBorder,
+      text: AerosTokens.accentDarkRoseText,
+    ),
+    orange: AerosAccentSet(
+      solid: AerosTokens.accentDarkOrangeSolid,
+      subtle: AerosTokens.accentDarkOrangeSubtle,
+      bg: AerosTokens.accentDarkOrangeBg,
+      border: AerosTokens.accentDarkOrangeBorder,
+      text: AerosTokens.accentDarkOrangeText,
+    ),
+    gold: AerosAccentSet(
+      solid: AerosTokens.accentDarkGoldSolid,
+      subtle: AerosTokens.accentDarkGoldSubtle,
+      bg: AerosTokens.accentDarkGoldBg,
+      border: AerosTokens.accentDarkGoldBorder,
+      text: AerosTokens.accentDarkGoldText,
+    ),
+    moss: AerosAccentSet(
+      solid: AerosTokens.accentDarkMossSolid,
+      subtle: AerosTokens.accentDarkMossSubtle,
+      bg: AerosTokens.accentDarkMossBg,
+      border: AerosTokens.accentDarkMossBorder,
+      text: AerosTokens.accentDarkMossText,
+    ),
+    teal: AerosAccentSet(
+      solid: AerosTokens.accentDarkTealSolid,
+      subtle: AerosTokens.accentDarkTealSubtle,
+      bg: AerosTokens.accentDarkTealBg,
+      border: AerosTokens.accentDarkTealBorder,
+      text: AerosTokens.accentDarkTealText,
+    ),
+    iris: AerosAccentSet(
+      solid: AerosTokens.accentDarkIrisSolid,
+      subtle: AerosTokens.accentDarkIrisSubtle,
+      bg: AerosTokens.accentDarkIrisBg,
+      border: AerosTokens.accentDarkIrisBorder,
+      text: AerosTokens.accentDarkIrisText,
+    ),
+    violet: AerosAccentSet(
+      solid: AerosTokens.accentDarkVioletSolid,
+      subtle: AerosTokens.accentDarkVioletSubtle,
+      bg: AerosTokens.accentDarkVioletBg,
+      border: AerosTokens.accentDarkVioletBorder,
+      text: AerosTokens.accentDarkVioletText,
+    ),
+    magenta: AerosAccentSet(
+      solid: AerosTokens.accentDarkMagentaSolid,
+      subtle: AerosTokens.accentDarkMagentaSubtle,
+      bg: AerosTokens.accentDarkMagentaBg,
+      border: AerosTokens.accentDarkMagentaBorder,
+      text: AerosTokens.accentDarkMagentaText,
+    ),
+  );
+
+  static AerosAccentColors resolve(bool isDark) => isDark ? dark : light;
+
+  /// The set for [accent].
+  AerosAccentSet of(AerosAccent accent) => switch (accent) {
+        AerosAccent.rose => rose,
+        AerosAccent.orange => orange,
+        AerosAccent.gold => gold,
+        AerosAccent.moss => moss,
+        AerosAccent.teal => teal,
+        AerosAccent.iris => iris,
+        AerosAccent.violet => violet,
+        AerosAccent.magenta => magenta,
+      };
+
+  static AerosAccentColors lerp(AerosAccentColors a, AerosAccentColors b, double t) => AerosAccentColors(
+        rose: AerosAccentSet.lerp(a.rose, b.rose, t),
+        orange: AerosAccentSet.lerp(a.orange, b.orange, t),
+        gold: AerosAccentSet.lerp(a.gold, b.gold, t),
+        moss: AerosAccentSet.lerp(a.moss, b.moss, t),
+        teal: AerosAccentSet.lerp(a.teal, b.teal, t),
+        iris: AerosAccentSet.lerp(a.iris, b.iris, t),
+        violet: AerosAccentSet.lerp(a.violet, b.violet, t),
+        magenta: AerosAccentSet.lerp(a.magenta, b.magenta, t),
+      );
+}
+
 /// The type scale (`text` in tokens.json) as const styles.
 ///
 /// Inter is a variable font: the glyph weight follows the `wght` axis, not

@@ -15,10 +15,20 @@ enum AerosBadgeTone { success, warning, danger, info, neutral, inverse }
 /// a mouse, 20 for fingers) — the same height as [AerosTag] and
 /// `AerosCountBadge`, so they sit on one line.
 class AerosBadge extends StatelessWidget {
-  const AerosBadge({super.key, required this.label, this.tone = AerosBadgeTone.neutral, this.showDot = true});
+  const AerosBadge({
+    super.key,
+    required this.label,
+    this.tone = AerosBadgeTone.neutral,
+    this.accent,
+    this.showDot = true,
+  });
 
   final String label;
   final AerosBadgeTone tone;
+
+  /// Colours the badge in an accent hue instead of [tone] — for a label that
+  /// names a category, not a state. A state keeps its status tone.
+  final AerosAccent? accent;
   final bool showDot;
 
   /// Every tone resolves from the theme — status tints have true dark
@@ -36,7 +46,10 @@ class AerosBadge extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final p = _palette(context.aerosColors, context.aerosSemantic);
+    final hue = accent == null ? null : context.aerosAccents.of(accent!);
+    final p = hue != null
+        ? (bg: hue.bg, fg: hue.text, border: hue.border, dot: hue.solid)
+        : _palette(context.aerosColors, context.aerosSemantic);
     return Container(
       height: AerosDensity.of(context).sizes.badge,
       // The hairline is part of the box, so it comes off the padding.

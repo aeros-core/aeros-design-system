@@ -9,6 +9,10 @@ import '../tokens/typography.dart';
 /// A 1px dashed outline (`borderStrong`, [AerosShapeTokens.surface] corners)
 /// with no fill and no shadow: an empty slot, not a card. The [title] is a
 /// heading for assistive technology.
+///
+/// With an [accent] the icon box takes that hue (its tint and its solid
+/// glyph) — for the empty state of an area that has one. The outline, the
+/// text and the action stay neutral.
 class AerosEmptyState extends StatelessWidget {
   const AerosEmptyState({
     super.key,
@@ -16,9 +20,13 @@ class AerosEmptyState extends StatelessWidget {
     required this.title,
     this.description,
     this.action,
+    this.accent,
   });
 
   final IconData? icon;
+
+  /// The hue of the area this empty slot belongs to. Null is the neutral box.
+  final AerosAccent? accent;
   final String title;
   final String? description;
   final Widget? action;
@@ -26,6 +34,7 @@ class AerosEmptyState extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final a = context.aerosColors;
+    final hue = accent == null ? null : context.aerosAccents.of(accent!);
     return CustomPaint(
       painter: _DashedOutlinePainter(color: a.borderStrong),
       child: Padding(
@@ -38,11 +47,11 @@ class AerosEmptyState extends StatelessWidget {
                 width: AerosSizeTokens.avatarLg,
                 height: AerosSizeTokens.avatarLg,
                 decoration: BoxDecoration(
-                  color: a.bgSubtle,
+                  color: hue?.bg ?? a.bgSubtle,
                   borderRadius: const BorderRadius.all(Radius.circular(AerosShapeTokens.control)),
-                  border: Border.all(color: a.borderDefault, width: AerosMetricTokens.borderHairline),
+                  border: Border.all(color: hue?.border ?? a.borderDefault, width: AerosMetricTokens.borderHairline),
                 ),
-                child: Icon(icon, size: AerosSizeTokens.iconLg, color: a.fgMuted),
+                child: Icon(icon, size: AerosSizeTokens.iconLg, color: hue?.solid ?? a.fgMuted),
               ),
               const SizedBox(height: AerosSpacing.s3),
             ],

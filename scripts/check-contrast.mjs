@@ -80,6 +80,26 @@ for (const theme of ["light", "dark"]) {
     check(`${tone} (icon) on bg-surface`, base, surface, 3);
     check(`${tone}-text on bg-canvas`, text, tokens.alias[theme]["bg-canvas"], 4.5);
   }
+  // Accent hues: a label in the hue reads on its chip, its wash and the neutral
+  // surfaces; the solid reads as a non-text mark on all of them and under an
+  // inverse glyph; every text tier stays readable on the wash.
+  console.log(`\n── ${theme.toUpperCase()} · accents ──`);
+  const canvas = tokens.alias[theme]["bg-canvas"];
+  for (const [hue, c] of Object.entries(tokens.accent[theme])) {
+    if (hue.startsWith("$")) continue;
+    check(`${hue}-text on ${hue}-bg`, c.text, c.bg, 4.5);
+    check(`${hue}-text on ${hue}-subtle`, c.text, c.subtle, 4.5);
+    check(`${hue}-text on bg-surface`, c.text, surface, 4.5);
+    check(`${hue}-text on bg-canvas`, c.text, canvas, 4.5);
+    check(`${hue}-solid (mark) on bg-surface`, c.solid, surface, 3);
+    check(`${hue}-solid (mark) on ${hue}-bg`, c.solid, c.bg, 3);
+    check(`${hue}-solid (mark) on ${hue}-subtle`, c.solid, c.subtle, 3);
+    check(`fg-inverse (glyph) on ${hue}-solid`, tokens.alias[theme]["fg-inverse"], c.solid, 3);
+    for (const tier of ["fg-primary", "fg-secondary", "fg-muted"]) {
+      check(`${tier} on ${hue}-subtle`, tokens.alias[theme][tier], c.subtle, 4.5);
+    }
+    check(`fg-secondary on ${hue}-bg`, tokens.alias[theme]["fg-secondary"], c.bg, 4.5);
+  }
   // Solid danger button: label on the fill, resting and hovered.
   check("fg-inverse on danger", tokens.alias[theme]["fg-inverse"], sem.danger.$value, 4.5);
   check("fg-inverse on danger-hover", tokens.alias[theme]["fg-inverse"], sem["danger-hover"].$value, 4.5);

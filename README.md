@@ -61,7 +61,7 @@ dependencies:
     git:
       url: https://github.com/aeros-core/aeros-design-system.git
       path: packages/flutter
-      ref: v3.0.0
+      ref: v3.1.0
 ```
 
 ```dart

@@ -1,4 +1,4 @@
-import { GENERATED, layout, px, ramps, semantic, sizes, type Tokens } from "./shared";
+import { GENERATED, accents, layout, px, ramps, semantic, sizes, type Tokens } from "./shared";
 
 /**
  * dist/css/theme.css — the Tailwind v4 theme, generated so the utility names
@@ -74,6 +74,11 @@ export function buildTheme(tokens: Tokens): string {
   L.push("@theme inline {");
   L.push("  /* Status colours */");
   for (const k of Object.keys(semantic(tokens, "semantic"))) L.push(`  --color-${k}: var(--aeros-color-semantic-${k});`);
+  L.push("");
+  L.push("  /* Accent hues — bg-accent-rose-bg, text-accent-rose-text, border-accent-rose-border … */");
+  for (const [hue, roles] of accents(tokens, "light")) {
+    for (const role of Object.keys(roles)) L.push(`  --color-accent-${hue}-${role}: var(--aeros-accent-${hue}-${role});`);
+  }
   L.push("");
   L.push("  /* Aliases */");
   for (const k of Object.keys(tokens.alias.light)) L.push(`  --color-${k}: var(--aeros-${k});`);

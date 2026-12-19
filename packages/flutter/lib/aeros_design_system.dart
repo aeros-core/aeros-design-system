@@ -35,6 +35,8 @@ export 'src/widgets/aeros_badge.dart';
 export 'src/widgets/aeros_count_badge.dart';
 export 'src/widgets/aeros_filter_chip.dart';
 export 'src/widgets/aeros_tag.dart';
+export 'src/widgets/aeros_icon_tile.dart';
+export 'src/widgets/aeros_dot.dart';
 export 'src/widgets/aeros_tag_field.dart';
 export 'src/widgets/aeros_card.dart';
 export 'src/widgets/aeros_stat_card.dart';

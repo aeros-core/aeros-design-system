@@ -1,4 +1,4 @@
-import { GENERATED, layout, px, ramps, semantic, sizes, type Tokens } from "./shared";
+import { GENERATED, accents, layout, px, ramps, semantic, sizes, type Tokens } from "./shared";
 
 /**
  * dist/css/tokens.css — every token as an `--aeros-*` custom property.
@@ -19,6 +19,9 @@ export function buildCss(tokens: Tokens): string {
     L.push(`${indent}color-scheme: ${scheme};`);
     for (const [k, v] of Object.entries(aliases)) L.push(`${indent}--aeros-${k}: ${v};`);
     for (const [k, v] of Object.entries(semantic(tokens, set))) L.push(`${indent}--aeros-color-semantic-${k}: ${v};`);
+    for (const [hue, roles] of accents(tokens, scheme)) {
+      for (const [role, v] of Object.entries(roles)) L.push(`${indent}--aeros-accent-${hue}-${role}: ${v};`);
+    }
     for (const [k, v] of Object.entries(tokens.elevation[scheme])) L.push(`${indent}--aeros-elevation-${k}: ${v};`);
   };
 

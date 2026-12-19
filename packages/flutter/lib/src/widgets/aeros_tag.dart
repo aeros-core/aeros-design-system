@@ -26,6 +26,7 @@ class AerosTag extends StatelessWidget {
     super.key,
     required this.label,
     this.tone = AerosTagTone.neutral,
+    this.accent,
     this.onRemove,
     this.pill = false,
     this.expandHitTarget = true,
@@ -34,6 +35,10 @@ class AerosTag extends StatelessWidget {
 
   final String label;
   final AerosTagTone tone;
+
+  /// Colours the tag in an accent hue instead of [tone] — for a tag that names
+  /// a category the app has given a hue (a project, an area, a source).
+  final AerosAccent? accent;
 
   /// When non-null the tag shows a trailing ✕ and tapping it (anywhere) calls
   /// this (used by `AerosTagField`).
@@ -54,11 +59,14 @@ class AerosTag extends StatelessWidget {
   Widget build(BuildContext context) {
     final a = context.aerosColors;
     final s = context.aerosSemantic;
-    final (Color bg, Color fg, Color border) = switch (tone) {
-      AerosTagTone.info => (s.infoBg, s.infoText, s.infoBorder),
-      AerosTagTone.neutral => (a.bgSubtle, a.fgSecondary, a.borderDefault),
-      AerosTagTone.inverse => (a.bgInverse, a.fgInverse, a.bgInverse),
-    };
+    final hue = accent == null ? null : context.aerosAccents.of(accent!);
+    final (Color bg, Color fg, Color border) = hue != null
+        ? (hue.bg, hue.text, hue.border)
+        : switch (tone) {
+            AerosTagTone.info => (s.infoBg, s.infoText, s.infoBorder),
+            AerosTagTone.neutral => (a.bgSubtle, a.fgSecondary, a.borderDefault),
+            AerosTagTone.inverse => (a.bgInverse, a.fgInverse, a.bgInverse),
+          };
     final radius = BorderRadius.all(Radius.circular(pill ? AerosShapeTokens.pill : AerosShapeTokens.item));
     final height = AerosDensity.of(context).sizes.badge;
     final removable = onRemove != null;
@@ -82,7 +90,17 @@ class AerosTag extends StatelessWidget {
           child: Row(
             mainAxisSize: MainAxisSize.min,
             children: [
-              Text(label, maxLines: 1, softWrap: false, style: AerosTypography.labelXs(color: fg)),
+              // Flexible, so a tag given less room than its label (a long
+              // name in a narrow row) truncates instead of overflowing.
+              Flexible(
+                child: Text(
+                  label,
+                  maxLines: 1,
+                  softWrap: false,
+                  overflow: TextOverflow.ellipsis,
+                  style: AerosTypography.labelXs(color: fg),
+                ),
+              ),
               if (removable) ...[
                 const SizedBox(width: AerosSpacing.s0_5),
                 Icon(
@@ -107,7 +125,7 @@ class AerosTag extends StatelessWidget {
         child: frame(
           // The state overlays are ink and vanish on the inverse fill; there
           // the ✕ alone answers the pointer.
-          tone == AerosTagTone.inverse
+          tone == AerosTagTone.inverse && hue == null
               ? bg
               : AerosStateLayer.resolve(a, bg, hovered: state.hovered, pressed: state.pressed),
           active: state.hovered || state.pressed || state.focused,

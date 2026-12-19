@@ -23,6 +23,18 @@ export function semantic(tokens: Tokens, set: "semantic" | "semanticDark"): Reco
   );
 }
 
+export const ACCENT_ROLES = ["solid", "subtle", "bg", "border", "text"] as const;
+
+/** The accent hue names, in tokens.json order (the same in both themes). */
+export function accentHues(tokens: Tokens): string[] {
+  return Object.keys(tokens.accent.light);
+}
+
+/** `[["rose", { solid, subtle, bg, border, text }], …]` for one theme. */
+export function accents(tokens: Tokens, theme: "light" | "dark"): [string, Record<string, string>][] {
+  return Object.entries(tokens.accent[theme] as Record<string, Record<string, string>>);
+}
+
 /** Splits a CSS list on top-level commas (commas inside parentheses are kept). */
 export function splitTopLevel(value: string): string[] {
   const out: string[] = [];

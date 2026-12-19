@@ -1,5 +1,30 @@
 # aeros_design_system
 
+## 3.1.0 — 2026-12-19 (accent hues)
+
+Colour for what a thing is or belongs to. Status colours still say what state it is in, and the
+brand stays ink; there is no blue. Nothing existing changes unless an `accent:` is passed.
+
+**Added**
+
+- `AerosAccent { rose, orange, gold, moss, teal, iris, violet, magenta }`, and per theme an
+  `AerosAccentSet` for each: `solid` (icons, dots, bars, rings), `subtle` (a large wash), `bg` +
+  `border` (a chip), `text` (a label). Generated from `accent.light` / `accent.dark` in tokens.json.
+- `AerosThemeExtension.accents` (lerped on a theme change) and `context.aerosAccents`;
+  `.of(AerosAccent.teal)` returns the set. An app can pass its own `accents:` to the extension — to
+  show only some hues, say, and render the rest as ink.
+- `AerosIconTile(icon:, accent:, variant: tinted | solid, size: sm | md | lg)` — an icon on a small
+  rounded square; neutral without an accent. Hidden from screen readers unless given a
+  `semanticLabel`.
+- `AerosDot(accent: | color:, size:)` — an 8px circle beside the name it stands for.
+- `accent:` on `AerosBadge`, `AerosTag`, `AerosProgress`, `AerosCard` (a wash: `subtle` fill and
+  `border` hairline; an explicit `color:` wins) and `AerosEmptyState` (its icon box).
+
+**Fixed**
+
+- `AerosTag`'s label truncates with an ellipsis when the tag is given less room than its label
+  needs; it used to overflow.
+
 ## 3.0.0
 
 ### The "Crisp precision" values
