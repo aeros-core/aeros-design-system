@@ -213,7 +213,7 @@ dependencies:
     git:
       url: https://github.com/aeros-core/aeros-design-system.git
       path: packages/flutter
-      ref: v3.0.0
+      ref: v3.1.0
 ```
 
 Then run `flutter pub get`. The package has no runtime dependencies besides Flutter. Inter, IBM Plex Mono and the wordmark face are bundled, so there is no font download at run time.

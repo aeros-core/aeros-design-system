@@ -1,8 +1,6 @@
 # aeros_design_system
 
-## Unreleased
-
-### Accent hues
+## 3.1.0 — 2026-12-19 (accent hues)
 
 Colour for what a thing is or belongs to. Status colours still say what state it is in, and the
 brand stays ink; there is no blue. Nothing existing changes unless an `accent:` is passed.
